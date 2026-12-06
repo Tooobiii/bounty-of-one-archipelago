@@ -50,7 +50,19 @@ class BountyOfOneWorld(World):
             starting_character,
             *self.random.sample(available_characters, self.options.character_count - 1)
             ]
+
+        # TODO Make an external method for this honestly
         self.multiworld.push_precollected(self.create_item(f"Character {starting_character} Unlock"))
+        if not self.options.shop_unlocks:
+            for _ in range(2):
+                self.multiworld.push_precollected(self.create_item("Progressive Shop"))
+        if not self.options.sheriff_unlocks:
+            for sheriff in boo_data["sheriffs"]:
+                self.multiworld.push_precollected(self.create_item(f"Sheriff {sheriff} Unlock"))
+        for count in range(self.options.object_rarity.value):
+            self.multiworld.push_precollected(self.create_item(f"Progressive Object Rarity"))
+        for count in range(self.options.upgrade_rarity.value):
+            self.multiworld.push_precollected(self.create_item(f"Progressive Upgrade Rarity"))
 
     def create_regions(self):
         self.region_manager.create_and_connect_regions()
@@ -58,8 +70,7 @@ class BountyOfOneWorld(World):
 
     def set_rules(self):
         self.region_manager.set_all_rules()
-        if self.options.sheriff_unlocks:
-            self.location_creator.set_location_rules()
+        self.location_creator.set_location_rules()
 
     def create_items(self):
         self.item_creator.create_all_items()
@@ -71,4 +82,14 @@ class BountyOfOneWorld(World):
         return self.item_creator.get_random_filler_item_name()
 
     def fill_slot_data(self):
-        pass
+        return {
+            "character_pool": self.character_pool,
+            "object_count": self.options.objects_per_infamy.value,
+            "object_chance": self.options.object_chance.value,
+            "upgrade_count": self.options.upgrades_per_infamy.value,
+            "upgrade_chance": self.options.upgrade_chance.value,
+            "required_infamy": self.options.required_infamy_level.value,
+            "required_character": self.options.required_character_count.value,
+            "max_infamy": self.options.max_infamy_level.value,
+            "sheriff_pity": self.options.sheriff_pity.value,
+        }

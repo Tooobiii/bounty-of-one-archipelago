@@ -1,11 +1,12 @@
 from BaseClasses import Item, ItemClassification
 
+
 class BountyOfOneItem(Item):
     game = "Bounty of One"
 
 class ItemBuilder:
     def __init__(self, data):
-        self.next_id = 708145
+        self.next_id = 0
         self.data = data
         self.item_name_to_id = {}
         self.default_item_classifications = {}
@@ -28,35 +29,42 @@ class ItemBuilder:
         self.next_id += 1
 
     def add_sheriff_unlocks(self):
+        self.next_id = 110000
         for sheriff in self.data["sheriffs"]:
             item_name = f"Sheriff {sheriff} Unlock"
             self.add_item(name=item_name, classification=ItemClassification.progression)
 
     def add_character_unlocks(self):
+        self.next_id = 120000
         for character in self.data["characters"]:
             item_name = f"Character {character} Unlock"
             self.add_item(name=item_name, classification=ItemClassification.progression)
 
     def add_infamy_unlocks(self):
+        self.next_id = 130000
         item_name = f"Progressive Infamy"
         self.add_item(name=item_name, classification=ItemClassification.progression)
 
     def add_progressive_unlocks(self):
+        self.next_id = 140000
         for progressive_type, count in self.data["progressive"].items():
             item_name = f"Progressive {progressive_type}"
             self.add_item(name=item_name, classification=ItemClassification.useful)
 
     def add_permanent_stats(self):
+        self.next_id = 150000
         for stat in self.data["permanent"]:
             item_name = f"Permanent {stat}"
             self.add_item(name=item_name, classification=ItemClassification.useful)
 
     def add_fillers(self):
+        self.next_id = 160000
         for filler in self.data["filler"]:
             item_name = f"{filler}"
             self.add_item(name=item_name, classification=ItemClassification.filler)
 
     def add_traps(self):
+        self.next_id = 170000
         for trap in self.data["traps"]:
             item_name = f"{trap}"
             self.add_item(name=item_name, classification=ItemClassification.trap)

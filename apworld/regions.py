@@ -1,6 +1,7 @@
 from BaseClasses import Region
 from rule_builder.rules import Has
 
+
 class RegionManager:
     def __init__(self, world, data):
         self.world = world
@@ -21,11 +22,14 @@ class RegionManager:
     def create_regions(self):
         self.add_region("Menu")
         for character in self.world.character_pool:
-            for infamy in range(self.world.options.max_infamy_level + 1):
-                self.add_region(f"{character} Infamy {infamy}")
-                if infamy >= 1:
-                    self.connections.append((f"{character} Infamy {infamy - 1}", f"{character} Infamy {infamy}"))
-            self.connections.append(("Menu", f"{character} Infamy 0"))
+            region_name = f"Character {character}"
+            self.add_region(region_name)
+            self.connections.append(("Menu", region_name))
+        for infamy in range(self.world.options.max_infamy_level + 1):
+            self.add_region(f"Infamy {infamy}")
+            if infamy >= 1:
+                self.connections.append((f"Infamy {infamy - 1}", f"Infamy {infamy}"))
+        self.connections.append(("Menu", "Infamy 0"))
 
     def connect_regions(self):
         for origin, destination in self.connections:
@@ -35,10 +39,10 @@ class RegionManager:
 
     def set_entrance_rules(self):
         for entrance in self.world.multiworld.get_entrances(self.world.player):
-            if "Menu" in entrance.name:
-                character = entrance.name.split()[2]
+            if "Character" in entrance.name:
+                character = entrance.name.split()[-1]
                 self.world.set_rule(entrance, Has(f"Character {character} Unlock"))
-            else:
+            elif "Infamy" in entrance.name:
                 infamy = int(entrance.name.split()[-1])
                 self.world.set_rule(entrance, Has("Progressive Infamy", infamy))
 

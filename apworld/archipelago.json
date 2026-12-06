@@ -1,8 +1,8 @@
 {
   "game": "Bounty of One",
   "authors": ["Zohma (Tooobiii)"],
-  "world_version": "0.1.0",
+  "world_version": "0.2.0",
   "minimum_ap_version": "0.6.7",
-  "repository": "https://https://github.com/Tooobiii/bounty-of-one-apworld",
+  "repository": "https://github.com/Tooobiii/bounty-of-one-archipelago",
   "license": "MIT"
 }
