@@ -1,0 +1,123 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<ImplicitUsings>disable</ImplicitUsings>
+		<LangVersion>latest</LangVersion>
+
+		<AssemblyName>BountyOfOneAP</AssemblyName>
+		<RootNamespace>BountyOfOneAP</RootNamespace>
+		<Product>Bounty of One Archipelago</Product>
+		<Version>0.1.0</Version>
+		
+		<Authors>Zohma (Tooobiii)</Authors>
+		<Copyright>Copyright 2026 Tooobiii</Copyright>
+		<RepositoryUrl>https://github.com/Tooobiii/bounty-of-one-archipelago</RepositoryUrl>
+
+		<OutputPath>bin\$(Configuration)\BountyOfOneAP\</OutputPath>
+		<GameManagedDir>$(GameDir)\BountyOfOne_Data\Managed</GameManagedDir>
+		<BepInExCoreDir>$(GameDir)\BepInEx\core</BepInExCoreDir>
+		
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="0Harmony">
+			<HintPath>$(BepInExCoreDir)\0Harmony.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="BepInEx">
+			<HintPath>$(BepInExCoreDir)\BepInEx.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+
+		<Reference Include="8umpty_Misc">
+			<HintPath>$(GameManagedDir)\8umpty_Misc.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="8umpty_Steam">
+			<HintPath>$(GameManagedDir)\8umpty_Steam.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="BOO_IntricatedSystems">
+			<HintPath>$(GameManagedDir)\BOO_IntricatedSystems.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="BOO_LootHandling">
+			<HintPath>$(GameManagedDir)\BOO_LootHandling.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="BOO_PlayerAndEnemiesBehaviour">
+			<HintPath>$(GameManagedDir)\BOO_PlayerAndEnemiesBehaviour.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="BOO_UI">
+			<HintPath>$(GameManagedDir)\BOO_UI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="com.rlabrecque.steamworks.net">
+			<HintPath>$(GameManagedDir)\com.rlabrecque.steamworks.net.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Unity.Localization">
+			<HintPath>$(GameManagedDir)\Unity.Localization.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="Unity.TextMeshPro">
+			<HintPath>$(GameManagedDir)\Unity.TextMeshPro.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityAtoms.UnityAtomsBaseAtoms.Runtime">
+			<HintPath>$(GameManagedDir)\UnityAtoms.UnityAtomsBaseAtoms.Runtime.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityAtoms.UnityAtomsCore.Runtime">
+			<HintPath>$(GameManagedDir)\UnityAtoms.UnityAtomsCore.Runtime.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.CoreModule">
+			<HintPath>$(GameManagedDir)\UnityEngine.CoreModule.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine">
+			<HintPath>$(GameManagedDir)\UnityEngine.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.ImageConversionModule">
+			<HintPath>$(GameManagedDir)\UnityEngine.ImageConversionModule.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.JSONSerializeModule">
+			<HintPath>$(GameManagedDir)\UnityEngine.JSONSerializeModule.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.TextRenderingModule">
+			<HintPath>$(GameManagedDir)\UnityEngine.TextRenderingModule.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UI">
+			<HintPath>$(GameManagedDir)\UnityEngine.UI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+		<Reference Include="UnityEngine.UIModule">
+			<HintPath>$(GameManagedDir)\UnityEngine.UIModule.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="Archipelago.MultiClient.Net" Version="6.7.1" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<EmbeddedResource Include="APLocations\Choices\sprite.png" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<Compile Remove="Debug\*.cs" />
+	</ItemGroup>
+
+	<ItemGroup Condition="'$(Configuration)' == 'Debug'">
+		<Compile Include="Debug\*.cs" />
+	</ItemGroup>
+
+</Project>

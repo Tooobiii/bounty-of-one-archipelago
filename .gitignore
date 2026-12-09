@@ -1,3 +1,8 @@
 **/__pycache__/
 .venv/
 .idea/
+client/bin/
+client/obj/
+client/.vs/
+client/Debug/
+client/Directory.Build.props
